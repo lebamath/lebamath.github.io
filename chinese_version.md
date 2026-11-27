@@ -158,10 +158,11 @@ title: 首页
 [.GPU编程初步](/chinese_version/GPU/gpu_introduction_1)
 
 # tools
-[CSI-RS CDM 演示（Row 18）](/tools/csi_rs_row18_occ_animation_en_zh.html?lang=zh)  [视频](/csi_rs_row18_oc_animation_zh_voice .html)
+[CSI-RS CDM 演示（Row 18）](/tools/csi_rs_row18_occ_animation_en_zh.html?lang=zh)  [视频](/animation_with_audio/Chinese/csi_rs_row18_oc_animation_zh_voice .html)
 
 [CSI-RS CDM8 OCC/XOR 比特生成演示（Row 18）](/tools/csi-rs-cdm8-oc-row18-xor-operator-generating.html?lang=zh)
 
-
+# 神经元网络
+[注意力机制的计算过程](/animation_with_audio/Chinese/attention_calculation_zh_voice.html)
 
 这是 B 站博主 "乐吧的数学" 的官方网页。视频对应的文章都将发表在这里。已经在 B 站和 知乎上发表的文章，将逐步归集到这个网站中。
