@@ -108,4 +108,4 @@ lang: en
 
 # Neural Network
 
-[Attention is All: introduce the calculation](/animation_with_audio/English/attention_calculation_en_voice.html))
+[Calculation Process of the Attention Mechanism (Illustrated)](/english_version/neural_network_and_comm/attention/attentionCalculationStepByStep_en)  [Video: Attention Is All You Need: Introducing the Calculation](/animation_with_audio/English/attention_calculation_en_voice.html)
