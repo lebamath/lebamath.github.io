@@ -165,4 +165,6 @@ title: 首页
 # 神经元网络
 [注意力机制的计算过程（图文）](/chinese_version/neural_network_and_comm/attention/attentionCalculationStepByStep)  [视频:注意力机制的计算过程](/animation_with_audio/Chinese/attention_calculation_zh_voice.html)
 
+[视频:Encoder-Decoder 演示](/animation_with_audio/Chinese/Attention/Attention_Encoder_Decoder.html)
+
 这是 B 站博主 "乐吧的数学" 的官方网页。视频对应的文章都将发表在这里。已经在 B 站和 知乎上发表的文章，将逐步归集到这个网站中。
