@@ -12,7 +12,8 @@
   /* 不限制页面最大宽度，宽屏尽量铺满；左侧栏和右侧广告栏随窗口宽度变宽（有上下限），
      正文占满剩下的空间。窗口很宽时（如 2560px）左侧栏约 410px，4K 屏最宽 520px。 */
   --nav-width: clamp(240px, 16vw, 520px);
-  --ad-width: clamp(220px, 11vw, 320px);
+  /* 右侧栏预留的宽度（放推荐图书卡片 + 广告）：最窄 240px，宽屏最宽 360px */
+  --ad-width: clamp(240px, 12vw, 360px);
   --max-page-width: none;
   --gap: 32px;
   --top-ad-height: 60px;
@@ -171,7 +172,10 @@ body {
 /* 广告栏：固定宽度；min-width/overflow 防止 AdSense 自适应广告撑出一块超过栏宽的 iframe、把整页撑出横向滚动条 */
 .ad-col {
   min-width: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  /* 栏里内容（图书卡片 + 两个广告）比窗口高时，在栏内自己滚动，不会被截掉 */
+  overflow-y: auto;
+  max-height: calc(100vh - var(--top-ad-height) - 48px);
   position: sticky;
   /* 吸顶广告条 + 原本的 24px 间距，避免侧栏吸顶后被顶部广告条遮住 */
   top: calc(var(--top-ad-height) + 24px);
@@ -194,6 +198,16 @@ body {
 
 .ad-slot__label a {
   color: var(--color-link);
+}
+
+/* 右侧栏顶部的图书图片（_includes/book_ad.html），只有图片 */
+.book-ad__cover {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 4px;
 }
 
 /* 正文排版 */
@@ -665,6 +679,7 @@ body {
   .ad-col {
     grid-column: 1 / -1;
     position: static;
+    max-height: none;
     margin-top: 32px;
   }
 }
@@ -687,6 +702,7 @@ body {
 
   .ad-col {
     position: static;
+    max-height: none;
   }
 
   .side-nav {

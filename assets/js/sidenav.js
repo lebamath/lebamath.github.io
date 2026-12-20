@@ -187,6 +187,10 @@
       b.textContent = LABELS[lang][b.getAttribute('data-action')];
     });
     nav.setAttribute('aria-label', LABELS[lang].aria);
+    // 只在某种语言下显示的元素（右侧栏的图书图片：data-only-lang="zh"）跟着当前语言显示/隐藏
+    Array.prototype.forEach.call(document.querySelectorAll('[data-only-lang]'), function (el) {
+      el.hidden = el.getAttribute('data-only-lang') !== lang;
+    });
     toggleBtn.querySelector('.side-nav-toggle__label').textContent = LABELS[lang].toggle;
   }
 
