@@ -1,0 +1,45 @@
+<!--
+  左侧栏目录：整站文章的目录树，每个页面都带着它（类似 sharetechnote.com 的左侧导航）。
+
+  数据来源：直接用 chinese_version.md / english_version.md（首页那两份目录，你自己维护的）。
+  构建时用 markdownify 渲染成 HTML 放在下面的 .side-nav__src 里，运行时由
+  assets/js/sidenav.js 把"标题 + 其后的链接"整理成可折叠的目录树。所以以后只要改
+  chinese_version.md / english_version.md，左侧栏会自动跟着变，不需要另外维护一份。
+  没有 JS 时，.side-nav__src 里就是一份平铺的标题 + 链接列表，照样能用。
+
+  显示哪一种语言由 layout 传进来的 nav_mode 决定：
+    zh / en  —— 该页面固定显示中文 / 英文目录
+    both     —— 首页：两种语言都放进去，跟着首页的中英文切换按钮走
+  ids 全部改名成 data-id，避免和页面正文里同名的标题 id 重复（首页会把
+  chinese_version.html / english_version.html 的正文抓进来，里面有同样的标题 id）。
+-->
+{% assign zh_src = site.pages | where: "path", "chinese_version.md" | first %}
+{% assign en_src = site.pages | where: "path", "english_version.md" | first %}
+
+<aside class="side-nav tex2jax_ignore" id="side-nav" data-mode="{{ nav_mode }}" aria-label="目录 / Contents">
+  <div class="side-nav__head">
+    <div class="side-nav__langs" role="group" aria-label="切换语言 / Language">
+      <a class="side-nav__lang" data-lang="zh" href="{{ '/index.html?lang=zh' | relative_url }}">中文</a>
+      <a class="side-nav__lang" data-lang="en" href="{{ '/index.html?lang=en' | relative_url }}">English</a>
+    </div>
+    <div class="side-nav__tools">
+      <button type="button" class="side-nav__tool" data-action="expand"></button>
+      <button type="button" class="side-nav__tool" data-action="collapse"></button>
+    </div>
+  </div>
+
+  <div class="side-nav__tree" id="side-nav-tree">
+    {% if nav_mode == "zh" or nav_mode == "both" %}
+    <nav class="side-nav__src" data-lang="zh">
+      {{ zh_src.content | markdownify | replace: ' id="', ' data-id="' }}
+    </nav>
+    {% endif %}
+    {% if nav_mode == "en" or nav_mode == "both" %}
+    <nav class="side-nav__src" data-lang="en">
+      {{ en_src.content | markdownify | replace: ' id="', ' data-id="' }}
+    </nav>
+    {% endif %}
+  </div>
+</aside>
+<div class="side-nav-backdrop" id="side-nav-backdrop"></div>
+<button type="button" class="side-nav-toggle" id="side-nav-toggle" aria-controls="side-nav" aria-expanded="false">&#9776; <span class="side-nav-toggle__label"></span></button>

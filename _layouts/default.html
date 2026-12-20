@@ -49,7 +49,24 @@
     })();
   </script>
 
-  <div class="page-wrap">
+  {% comment %}
+    左侧栏目录显示哪种语言：front matter 里写 `sidebar: zh|en|both|none` 可以强制指定
+    （首页 index.md 用 both，跟着页面上的中英文切换按钮走；none 表示这个页面不要左侧栏）；
+    没写的话，英文文章（lang: en，或放在 english_version/ 下）用英文目录，其余用中文目录。
+  {% endcomment %}
+  {% if page.sidebar %}
+    {% assign nav_mode = page.sidebar %}
+  {% elsif page.lang == "en" or page.path contains "english_version" %}
+    {% assign nav_mode = "en" %}
+  {% else %}
+    {% assign nav_mode = "zh" %}
+  {% endif %}
+
+  <div class="page-wrap{% if nav_mode == 'none' %} no-side-nav{% endif %}">
+    {% unless nav_mode == "none" %}
+    {% include side_nav.html %}
+    {% endunless %}
+
     <main class="content-col">
       {% if page.back_url %}
       {% assign back_label = page.back_label | default: ".返回主目录" %}
@@ -208,6 +225,10 @@
     // index.md 首页自己的正文是异步塞进去的，不会在这里生成，由它自己调用。
     window.buildArticleToc();
   </script>
+
+  {% unless nav_mode == "none" %}
+  <script src="{{ '/assets/js/sidenav.js' | relative_url }}"></script>
+  {% endunless %}
 
   <footer class="site-footer">
     {% include footer.html %}

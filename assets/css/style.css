@@ -1,15 +1,17 @@
 /* ------------------------------------------------------------------
    乐吧的数学 - 站点样式
-   两栏布局：正文（80%）+ 广告（20%）
+   三栏布局：左侧栏目录（固定宽度）+ 正文（占满剩余）+ 右侧广告栏（固定宽度）
+   左侧栏目录见 _includes/side_nav.html、assets/js/sidenav.js
    本页目录是文章内部的一个可折叠框（.article-toc），紧跟在文章标题
    下面，不单独占一栏——目录条目标题通常比较长，塞进窄栏容易换行
-   宽度小于 900px 时改为单栏，广告栏移到正文下方
+   宽度小于 1180px 时广告栏移到正文下方；小于 900px 时改为单栏，
+   左侧栏变成由右下角按钮打开的抽屉
 ------------------------------------------------------------------ */
 
 :root {
-  --content-width: 80%;
-  --ad-width: 20%;
-  --max-page-width: 1400px;
+  --nav-width: 280px;
+  --ad-width: 220px;
+  --max-page-width: 1680px;
   --gap: 32px;
   --top-ad-height: 60px;
   /* 没有返回链接的页面（比如首页）这个值就是 0，.article-toc 的吸顶
@@ -69,15 +71,20 @@ body {
   max-width: var(--max-page-width);
   margin: 0 auto;
   padding: 24px 20px 64px;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--gap);
+  display: grid;
+  grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--ad-width);
+  /* start：不让各栏拉伸到同样高，吸顶（position: sticky）的左右两栏才能在滚动时停住 */
+  align-items: start;
+  column-gap: var(--gap);
 }
 
-/* 正文栏：80% */
+/* 不带左侧栏的页面（front matter 里写了 sidebar: none） */
+.page-wrap.no-side-nav {
+  grid-template-columns: minmax(0, 1fr) var(--ad-width);
+}
+
+/* 正文栏：占满左右两栏之间剩下的宽度 */
 .content-col {
-  flex: 0 0 var(--content-width);
-  max-width: var(--content-width);
   min-width: 0; /* 防止长公式/长链接把栏撑爆 */
 }
 
@@ -159,10 +166,10 @@ body {
   font-size: 13px;
 }
 
-/* 广告栏：20% */
+/* 广告栏：固定宽度；min-width/overflow 防止 AdSense 自适应广告撑出一块超过栏宽的 iframe、把整页撑出横向滚动条 */
 .ad-col {
-  flex: 0 0 var(--ad-width);
-  max-width: var(--ad-width);
+  min-width: 0;
+  overflow: hidden;
   position: sticky;
   /* 吸顶广告条 + 原本的 24px 间距，避免侧栏吸顶后被顶部广告条遮住 */
   top: calc(var(--top-ad-height) + 24px);
@@ -454,7 +461,213 @@ body {
   color: var(--color-muted);
 }
 
-/* 小屏幕：改为单栏，广告移动到正文下方 */
+/* 左侧栏目录（结构见 _includes/side_nav.html，脚本见 assets/js/sidenav.js）。
+   吸顶：滚动正文时左侧栏停在顶部广告条下面，目录树自己在栏内滚动。 */
+.side-nav {
+  position: sticky;
+  top: calc(var(--top-ad-height) + 16px);
+  max-height: calc(100vh - var(--top-ad-height) - 32px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-code-bg);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+.side-nav__head {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.side-nav__langs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.side-nav__lang {
+  padding: 2px 12px;
+  border-radius: 999px;
+  color: var(--color-muted);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.side-nav__lang.is-active {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.side-nav__tools {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.side-nav__tool {
+  font: inherit;
+  font-size: 12px;
+  padding: 2px 6px;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.side-nav__tool:hover {
+  color: var(--color-link);
+}
+
+.side-nav__tree {
+  position: relative; /* 让链接的 offsetTop 相对这个滚动容器，sidenav.js 靠它把当前页滚到中间 */
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 0 12px;
+}
+
+/* JS 加载之前的平铺列表：至少排得整齐可读 */
+.side-nav__src {
+  padding: 4px 12px;
+}
+
+.side-nav__src h1,
+.side-nav__src h2,
+.side-nav__src h3 {
+  font-size: 14px;
+  margin: 10px 0 2px;
+}
+
+.side-nav__src p {
+  margin: 0;
+}
+
+.side-nav__root[hidden] {
+  display: none;
+}
+
+.side-nav__summary {
+  display: block;
+  position: relative;
+  padding: 5px 12px 5px 26px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  color: var(--color-text);
+  user-select: none;
+}
+
+.side-nav__summary::-webkit-details-marker {
+  display: none;
+}
+
+.side-nav__summary::before {
+  content: "\25B8";
+  position: absolute;
+  left: 10px;
+  color: var(--color-muted);
+  transition: transform 0.15s;
+}
+
+.side-nav__group[open] > .side-nav__summary::before {
+  transform: rotate(90deg);
+}
+
+.side-nav__summary:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* 子分组（h2、h3）：缩进一级，字重轻一点 */
+.side-nav__group .side-nav__group > .side-nav__summary {
+  font-weight: 500;
+  padding-left: 38px;
+}
+
+.side-nav__group .side-nav__group > .side-nav__summary::before {
+  left: 22px;
+}
+
+.side-nav__item {
+  padding: 0;
+}
+
+.side-nav__link {
+  display: block;
+  padding: 3px 12px 3px 26px;
+  border-left: 3px solid transparent;
+  color: var(--color-text);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.side-nav__group .side-nav__group .side-nav__link {
+  padding-left: 40px;
+}
+
+.side-nav__item--home .side-nav__link {
+  padding-left: 12px;
+  font-weight: 600;
+}
+
+.side-nav__link:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--color-link);
+}
+
+/* 同一条目里附加的链接（视频等）：小一号，缩进，放在文章链接下面 */
+.side-nav__link--extra {
+  font-size: 12.5px;
+  color: var(--color-muted);
+  padding-top: 0;
+  padding-left: 38px;
+}
+
+.side-nav__group .side-nav__group .side-nav__link--extra {
+  padding-left: 52px;
+}
+
+.side-nav__link.is-current {
+  border-left-color: var(--color-link);
+  background: #ddf4ff;
+  color: var(--color-link);
+  font-weight: 600;
+}
+
+/* 窄屏抽屉用的按钮和遮罩，宽屏下不显示 */
+.side-nav-toggle,
+.side-nav-backdrop {
+  display: none;
+}
+
+/* 中等宽度：广告栏移到正文下方，左侧栏 + 正文两栏 */
+@media (max-width: 1180px) {
+  .page-wrap {
+    grid-template-columns: var(--nav-width) minmax(0, 1fr);
+  }
+
+  .page-wrap.no-side-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ad-col {
+    grid-column: 1 / -1;
+    position: static;
+    margin-top: 32px;
+  }
+}
+
+/* 小屏幕：改为单栏，广告移动到正文下方，左侧栏变成抽屉 */
 @media (max-width: 900px) {
   :root {
     /* 手机屏幕上吸顶广告条矮一点，省空间 */
@@ -465,20 +678,65 @@ body {
     font-size: 12px;
   }
 
-  .page-wrap {
-    flex-direction: column;
-    /* flex-direction 变成 column 后，横轴（宽度）改由 align-items 控制，
-       必须用 stretch 才能让内容栏和广告栏撑满宽度，否则会收缩到内容大小 */
-    align-items: stretch;
-  }
-
-  .content-col,
-  .ad-col {
-    flex: 1 1 100%;
-    max-width: 100%;
+  .page-wrap,
+  .page-wrap.no-side-nav {
+    display: block;
   }
 
   .ad-col {
     position: static;
+  }
+
+  .side-nav {
+    position: fixed;
+    z-index: 960;
+    top: var(--top-ad-height);
+    bottom: 0;
+    left: 0;
+    width: min(86vw, 340px);
+    max-height: none;
+    border-radius: 0;
+    border-width: 0 1px 0 0;
+    transform: translateX(-102%);
+    transition: transform 0.2s;
+    box-shadow: none;
+  }
+
+  body.side-nav-open .side-nav {
+    transform: none;
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.2);
+  }
+
+  .side-nav-backdrop {
+    display: block;
+    position: fixed;
+    z-index: 950;
+    inset: var(--top-ad-height) 0 0 0;
+    background: rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  body.side-nav-open .side-nav-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .side-nav-toggle {
+    display: block;
+    position: fixed;
+    z-index: 970;
+    left: 14px;
+    bottom: 14px;
+    padding: 8px 16px;
+    font: inherit;
+    font-size: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
   }
 }
