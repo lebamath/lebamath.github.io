@@ -6,7 +6,8 @@
   <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
   {% if page.description %}<meta name="description" content="{{ page.description }}">{% endif %}
 
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <!-- ?v=构建时间：每次构建/部署后文件地址都变，浏览器和 GitHub Pages 的 CDN 不会再拿旧的缓存样式/脚本配新页面 -->
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
 
   <!-- MathJax：文章正文里的行内公式和块级公式统一用 $$...$$ 表示 -->
   <script type="text/javascript" async
@@ -227,7 +228,7 @@
   </script>
 
   {% unless nav_mode == "none" %}
-  <script src="{{ '/assets/js/sidenav.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/sidenav.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
   {% endunless %}
 
   <footer class="site-footer">
