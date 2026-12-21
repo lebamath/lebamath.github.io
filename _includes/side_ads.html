@@ -1,0 +1,26 @@
+{% comment %}
+  右侧栏顶部的推荐卡片（图书、课程等），数据在 _data/side_ads.yml，按文件里的顺序排列。
+  每一项的 lang 决定在哪种页面显示：
+    zh / en —— 只在中文 / 英文页面显示；all —— 所有页面都显示。
+  首页（nav_mode == both，中英文共用一个页面）：先带 hidden 输出，
+  由 assets/js/sidenav.js 根据当前语言显示/隐藏（靠 data-only-lang 属性）。
+  有 url 的卡片整张可点击（新标签页打开），没有 url 的只是展示。
+{% endcomment %}
+{% for ad in site.data.side_ads %}
+  {% assign ad_lang = ad.lang | default: "zh" %}
+  {% if ad.title or ad.cover %}
+    {% if ad_lang == "all" or ad_lang == nav_mode or nav_mode == "both" %}
+      {% assign cover_src = ad.cover %}
+      {% if cover_src and cover_src != "" %}{% unless cover_src contains "://" %}{% assign cover_src = ad.cover | relative_url %}{% endunless %}{% endif %}
+      {% capture ad_inner %}
+        {% if ad.label and ad.label != "" %}<span class="book-ad__label">{{ ad.label }}</span>{% endif %}
+        {% if cover_src and cover_src != "" %}<img class="book-ad__cover" src="{{ cover_src }}" alt="{{ ad.alt | default: ad.title | escape }}" loading="lazy">{% endif %}
+        {% if ad.title and ad.title != "" %}<span class="book-ad__title">{{ ad.title }}</span>{% endif %}
+        {% if ad.subtitle and ad.subtitle != "" %}<span class="book-ad__subtitle">{{ ad.subtitle }}</span>{% endif %}
+      {% endcapture %}
+<div class="ad-slot book-ad"{% if ad_lang != "all" %} data-only-lang="{{ ad_lang }}"{% endif %}{% if nav_mode == "both" and ad_lang != "all" %} hidden{% endif %}>
+  {% if ad.url and ad.url != "" %}<a class="book-ad__link" href="{{ ad.url }}" target="_blank" rel="noopener sponsored">{{ ad_inner }}</a>{% else %}{{ ad_inner }}{% endif %}
+</div>
+    {% endif %}
+  {% endif %}
+{% endfor %}

@@ -200,14 +200,51 @@ body {
   color: var(--color-link);
 }
 
-/* 右侧栏顶部的图书图片（_includes/book_ad.html），只有图片 */
+/* 右侧栏顶部的推荐卡片（_includes/side_ads.html）：标签 + 封面 + 标题 + 副标题，有 url 的整张可点击 */
+.book-ad {
+  text-align: center;
+}
+
+.book-ad__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.book-ad__link:hover .book-ad__title {
+  color: var(--color-link);
+}
+
+.book-ad__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
 .book-ad__cover {
   display: block;
   width: 100%;
   max-width: 320px;
   height: auto;
-  margin: 0 auto;
+  margin: 0 auto 10px;
   border-radius: 4px;
+}
+
+.book-ad__title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.book-ad__subtitle {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--color-muted);
+  line-height: 1.5;
 }
 
 /* 正文排版 */

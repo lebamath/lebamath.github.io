@@ -1,5 +1,0 @@
-# 右侧栏顶部的图书图片（模板：_includes/book_ad.html）。只在中文页面显示，只放图片，没有链接。
-# cover 留空 = 不显示；cover 可以写本站图片路径，也可以写完整的图片网址。
-# alt   是图片的替代文字（读屏软件和图片加载失败时显示）。
-cover: "/adv_image/polar_codes_book_cn.png"
-alt: "极化码：一种接近香农极限的信道编码（中文版）"

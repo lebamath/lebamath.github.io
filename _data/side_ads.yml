@@ -1,0 +1,23 @@
+# 右侧栏顶部的推荐卡片（模板：_includes/side_ads.html），按下面的顺序从上到下排。
+# 每一项的字段（都可以留空，但 title 和 cover 至少要有一个，否则这一项不显示）：
+#   lang      显示在哪种页面：zh（中文页面，默认）/ en（英文页面）/ all（所有页面）
+#   label     卡片顶部的小标题
+#   cover     封面图：本站路径（广告图统一放在根目录的 adv_image/ 下）或完整图片网址
+#   alt       封面图的替代文字
+#   title     标题
+#   subtitle  副标题（可以写多行：用 | 开头的 YAML 多行文本）
+#   url       点击后跳转的网址；不写 = 不可点击，只是展示
+- lang: zh
+  label: "推荐阅读"
+  cover: "/adv_image/polar_codes_book_cn.png"
+  alt: "极化码：一种接近香农极限的信道编码（中文版）"
+  title: "极化码：一种接近香农极限的信道编码（中文版）"
+  subtitle: "[土] 奥尔汗·加齐 著　黄立新、王千帆 译"
+
+- lang: zh
+  label: "视频课程"
+  cover: ""
+  alt: "5G 物理层协议解读"
+  title: "5G 物理层协议解读"
+  subtitle: "主要讲物理层中比较难以理解的公式 · B 站课堂 · 共 26 课时"
+  url: "https://www.bilibili.com/cheese/play/ss15677"
