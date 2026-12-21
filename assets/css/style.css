@@ -225,11 +225,24 @@ body {
 
 .book-ad__cover {
   display: block;
-  width: 100%;
-  max-width: 320px;
+  /* 不拉伸：图片比栏窄时按原始大小显示（比如小图标），比栏宽时缩到栏宽（最宽 320px） */
+  width: auto;
+  max-width: min(100%, 320px);
   height: auto;
   margin: 0 auto 10px;
   border-radius: 4px;
+}
+
+/* 两张推荐卡片之间：留出间隔，再画一条分隔线 */
+.book-ad + .book-ad {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* 最后一张推荐卡片和下面的 AdSense 广告之间也留出间隔 */
+.book-ad:has(+ .ad-slot:not(.book-ad)) {
+  margin-bottom: 32px;
 }
 
 .book-ad__title {

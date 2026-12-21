@@ -16,7 +16,7 @@
 
 - lang: zh
   label: "视频课程"
-  cover: ""
+  cover: "/adv_image/course_5g_physical_layer.png"
   alt: "5G 物理层协议解读"
   title: "5G 物理层协议解读"
   subtitle: "主要讲物理层中比较难以理解的公式 · B 站课堂 · 共 26 课时"
