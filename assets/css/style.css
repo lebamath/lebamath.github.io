@@ -349,6 +349,16 @@ body {
   padding: 6px 12px;
 }
 
+/* 列很多的表格：缩小内边距和字号。在表格后面写一行 {: .compact-table} 即可使用 */
+.content-col table.compact-table {
+  font-size: 13px;
+}
+
+.content-col table.compact-table th,
+.content-col table.compact-table td {
+  padding: 4px 3px;
+}
+
 /* 吸顶：滚动时"返回主目录"不随正文滚走，一直留在可点的位置。
    背景色盖住从下面滚上来的正文，避免吸顶的一瞬间和正文文字重叠串行。
    高度由 _layouts/default.html 里的脚本实时测量写回 --back-link-height，

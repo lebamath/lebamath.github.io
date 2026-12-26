@@ -87,6 +87,8 @@ title: 首页
 
 [Access](/chinese_version/5G_NR_Preliminary/access)
 
+[PSS 检测的数学推导](/chinese_version/5G_NR_Preliminary/pss_detection)
+
 # 5G NR 入门介绍
 
 [DMRS 时频域资源分配](/chinese_version/Introduction_5G_NR/dmrs_resouce_allocation.md)

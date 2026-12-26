@@ -93,6 +93,8 @@ lang: en
 
 [Access](/english_version/5G_NR_Preliminary/access_en)
 
+[Mathematical Derivation of PSS Detection](/english_version/5G_NR_Preliminary/pss_detection_en)
+
 # 5G NR UE Access-Flow Introduction
 
 [DMRS for PDSCH](/english_version/5G_NR_Access_Intro/dmrs_resource_allocation_en)
