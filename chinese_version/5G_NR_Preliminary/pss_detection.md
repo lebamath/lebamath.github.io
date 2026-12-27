@@ -5,8 +5,9 @@ back_url: /index.html?lang=zh
 ---
 # PSS 检测的数学推导
 
-设长度为 127 的 PSS 频域信号为 $$s_i, i=0,1,\cdots,126$$。PSS 所在的 OFDM 符号，用的是 256 个点的采样，采样率用 $$N$$ 表示，$$N = 256 f_{\text{SCS}}$$，则 PSS 所在的这个 OFDM 符号的时域信号为(暂时先不考虑循环前缀)：
+(演示代码在：[python: pss dection](https://github.com/taichiorange/leba_math/blob/main/5G_NR_Preliminary/pss_detection/pss_search.py))
 
+设长度为 127 的 PSS 频域信号为 $$s_i, i=0,1,\cdots,126$$。PSS 所在的 OFDM 符号，用的是 256 个点的采样，采样率用 $$N$$ 表示，$$N = 256 f_{\text{SCS}}$$，则 PSS 所在的这个 OFDM 符号的时域信号为(暂时先不考虑循环前缀)：
 $$
 p(n) = \frac{1}{\sqrt{256}} \left ( s_0 e^{j 2\pi \times 0\times f_{\text{SCS}} \frac{n}{N}} + s_1 e^{j 2\pi \times 1\times f_{\text{SCS}} \frac{n}{N}} + \cdots + s_{126} e^{j 2\pi \times 126\times f_{\text{SCS}} \frac{n}{N}} \right ), \ n=0,1,\cdots, 255. \tag{1}
 $$

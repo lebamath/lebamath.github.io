@@ -103,9 +103,9 @@ In addition, from the way the PSS signal is generated, the ID within the group o
 
 To continue detecting or decoding the PBCH later, compensate the frequency offset of the data obtained (for example 25ms of data) according to the frequency offset determined above.
 
+(Demo code ：[python: pss dection](https://github.com/taichiorange/leba_math/blob/main/5G_NR_Preliminary/pss_detection/pss_search.py)))
 
-
-the algorithm about PSS searching and possible false detection, please refer to [Mathematical Derivation of PSS Detection](https://www.wirelesssharenotes.com/english_version/5G_NR_Preliminary/pss_detection_en) 
+The algorithm about PSS searching and possible false detection, please refer to [Mathematical Derivation of PSS Detection](https://www.wirelesssharenotes.com/english_version/5G_NR_Preliminary/pss_detection_en) 
 
 ### Searching for the SSS
 

@@ -6,6 +6,8 @@ lang: en
 ---
 # Mathematical Derivation of PSS Detection
 
+(demo code：[python: pss dection](https://github.com/taichiorange/leba_math/blob/main/5G_NR_Preliminary/pss_detection/pss_search.py))
+
 Let the frequency-domain PSS signal of length 127 be $$s_i, i=0,1,\cdots,126$$. The OFDM symbol carrying the PSS is sampled with 256 points. Let the sampling rate be $$N$$, with $$N = 256 f_{\text{SCS}}$$. Then the time-domain signal of the OFDM symbol carrying the PSS is (ignoring the cyclic prefix for now):
 
 $$

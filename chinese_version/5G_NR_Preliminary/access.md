@@ -102,6 +102,8 @@ Matlab 的参考代码  [NR Cell Search and MIB and SIB1 Recovery](https://www.m
 
 为了后续的继续检测或者解码 PBCH, 根据上面已经确定的频偏，对拿到的数据(比如 25ms的数据)做一下频偏补偿。
 
+(演示代码在：[python: pss dection](https://github.com/taichiorange/leba_math/blob/main/5G_NR_Preliminary/pss_detection/pss_search.py))
+
 PSS 搜索的数学推导以及可能的误检，请参考  [PSS 检测的数学推导](https://www.wirelesssharenotes.com/chinese_version/5G_NR_Preliminary/pss_detection)  
 
 ### 搜索SSS
