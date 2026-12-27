@@ -76,7 +76,7 @@ For initial cell selection, a UE may assume that half frames with SS/PBCH blocks
 
 SSB 中 PSS 用来做粗略的频偏估计以及时间对齐，因为不需要解码出实际的比特数据，因此只需要在时域做相关系数的计算就可以。
 
-Matlab 的参考代码  [NR Cell Search and MIB and SIB1 Recovery](https://www.mathworks.com/help/5g/ug/nr-cell-search-and-mib-and-sib1-recovery.html) 中使用 PSS 做频偏估计和纠正，时间偏差的计算过程为：
+Matlab 的参考代码  [NR Cell Search and MIB and SIB1 Recovery](https://www.mathworks.com/help/5g/ug/nr-cell-search-and-mib-and-sib1-recovery.html) 中使用 PSS 做频偏估计和纠正，以及时间偏差的计算，其过程为：
 
 1) 从 -90kHz 到 90kHz，间隔半个 SSB 子载波宽度，生成一些假设的大频偏， 例如，-90k,-75k,-60k,-45k,-30k,-15k,0k,15k,30k,45k,60k,75k,90k
 
@@ -101,6 +101,8 @@ Matlab 的参考代码  [NR Cell Search and MIB and SIB1 Recovery](https://www.m
 另外，根据 PSS 的信号生成机制，物理小区 ID 的组内 ID号(0,1 或者 2) $$N_{\text{ID}}^{(2)}$$.
 
 为了后续的继续检测或者解码 PBCH, 根据上面已经确定的频偏，对拿到的数据(比如 25ms的数据)做一下频偏补偿。
+
+PSS 搜索的数学推导以及可能的误检，请参考  [PSS 检测的数学推导](https://www.wirelesssharenotes.com/chinese_version/5G_NR_Preliminary/pss_detection)  
 
 ### 搜索SSS
 
