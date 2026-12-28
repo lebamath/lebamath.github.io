@@ -86,21 +86,39 @@ Matlab 的参考代码  [NR Cell Search and MIB and SIB1 Recovery](https://www.m
 
 4) 滑动窗口，与参考信号 PSS 做相关计算。跳回第 2) 步重复下一个大频偏，直到所有大频偏都遍历完毕。
 
-5) 在所有的相关系数中找最大的（当然也要满足一个阈值），这个最大值对应的大频偏就是估计出来的粗频偏。这个最大值对应的位置，就是 PSS 信号的时域开始位置。用粗频偏对原始信号做粗频偏补偿，然后再降采样。
+5) 在所有的相关系数中找最大的（当然也要满足一个阈值），这个最大值对应的大频偏就是估计出来的粗频偏。这个最大值对应的位置，就是 PSS 信号的时域开始位置。
 
-6) 在做了粗频偏校准的降采样后的数据上，用 PSS/SSS/PBCH 的四个 OFDM Symbol 的 CP，做细频偏估计。
+6) 用粗频偏对原始信号做粗频偏补偿，然后再降采样。
 
-7) 用估计出来的粗频偏和细频偏，对没有做下采样的时域数据做频偏纠正。
+7) 在做了粗频偏校准的降采样后的数据上，用 PSS/SSS/PBCH 的四个 OFDM Symbol 的 CP，做细频偏估计。
 
-8) 在纠正了频偏的没有降采样的数据上，再滑动窗口计算 PSS 的相关系数，找到最大值的点。这时，只需要用已经确定的 $$N_{\text{ID}}^{(2)}$$ 对应的 PSS 做相关计算。
+8) 用估计出来的粗频偏和细频偏，对没有做下采样的时域数据做频偏纠正。
 
-当然，上面的第 8 步，也可以降低计算量：把在降采样信号上找到的 PSS 位置，转换为原始采样率下的位置，然后在纠正了频偏的时域信号（此时没有下采样的）的 PSS 位置附近，做精确地查找。
+9) 在纠正了频偏的没有降采样的数据上，再滑动窗口计算 PSS 的相关系数，找到最大值的点。这时，只需要用已经确定的 $$N_{\text{ID}}^{(2)}$$ 对应的 PSS 做相关计算。
+
+![图5：PSS 搜索与频偏估计、纠正流程](/img/5G_NR_Preliminary/SSB/pss_cfo_sync_flowchart_zh.png)
+
+*图5：PSS 搜索与频偏估计、纠正流程*
+
+当然，上面的第 9 步，也可以降低计算量：把在降采样信号上找到的 PSS 位置，转换为原始采样率下的位置，然后在纠正了频偏的时域信号（此时没有下采样的）的 PSS 位置附近，做精确地查找。
 
 找到相关系数最大的位置，就可以确定 OFDM Symbol 的边界了。利用 PSS 做频偏粗估计，是在计算相关系数之前预先乘上一个更大的频偏，这样的更大的频偏会做多个，所以，在每个大频偏上都要计算相关系数，然后在所有的里面找最好的相关系数，这个最大的系数对应的大频偏就是粗估计得到的频偏，从而用来做频率同步，即把本地设备的晶振产生的载波频率调整到与基站基本一致。
 
 另外，根据 PSS 的信号生成机制，搜索 PSS 后也就确定了物理小区 ID 的组内 ID号(0,1 或者 2) $$N_{\text{ID}}^{(2)}$$.
 
 为了后续的继续检测或者解码 PBCH, 根据上面已经确定的频偏，对拿到的数据(比如 25ms的数据)做一下频偏补偿。
+
+说明： 频域上在 PSS 的上下两边，分别留有57和56个 RE 作为保护带。因为在搜索 PSS 之前要做滤波，所以，如果有频偏的话，滤波器可能把带内有用的 PSS 信号滤掉。
+
+假如 SSB 的中心频点在 0Hz，但是频偏了 30kHz，那么 PSS 信号就向上挪了 30kHz，而滤波器还是以 0 Hz 为中心来设计的，那么如果没有保护带，则会把 PSS 信号的高频段的一部分过滤掉，那么就损失了有用信号。
+
+![图6：无频偏时，PSS 与滤波器的关系](/img/5G_NR_Preliminary/SSB/pss_filter_no_cfo_zh.png)
+
+*图6：无频偏时，PSS 与滤波器的关系*
+
+![图7：频偏 +30kHz 时，PSS 与滤波器的关系](/img/5G_NR_Preliminary/SSB/pss_filter_cfo_30khz_zh.png)
+
+*图7：频偏 +30kHz 时，PSS 与滤波器的关系*
 
 (演示代码在：[python: pss dection](https://github.com/taichiorange/leba_math/blob/main/5G_NR_Preliminary/pss_detection/pss_search.py))
 
@@ -136,11 +154,11 @@ PSS 搜索的数学推导以及可能的误检，请参考  [PSS 检测的数学
 
 **确定 SFN(system frame number):**
 
-解码后的 PBCH，从 L1 负载和 MIB 本身，可以解出来当前的 frame number( 10ms per frame)，frame number 的取值范围是从 0 到 1023， 所以一共是 10 个比特，其中低 4比特 ( LSB 4 bits of SFN(System Frame Number)) 是在 PBCH L1 payload 中，而高 6 bits 是在 MIB 中。如图 5 所示，其中前 $$\bar A$$ 个比特是 MIB 数据，后面的是附加的 L1 Payload.
+解码后的 PBCH，从 L1 负载和 MIB 本身，可以解出来当前的 frame number( 10ms per frame)，frame number 的取值范围是从 0 到 1023， 所以一共是 10 个比特，其中低 4比特 ( LSB 4 bits of SFN(System Frame Number)) 是在 PBCH L1 payload 中，而高 6 bits 是在 MIB 中。如图 8 所示，其中前 $$\bar A$$ 个比特是 MIB 数据，后面的是附加的 L1 Payload.
 
-![图5：PBCH](/img/5G_NR_Preliminary/SSB/PBCH_Payload.png)
+![图8：PBCH](/img/5G_NR_Preliminary/SSB/PBCH_Payload.png)
 
-*图5：PBCH*
+*图8：PBCH*
 
 之所以这样区分，是因为低 4 比特，代表的是 $$2^4=16$$,一共是 160ms, 也就是在 160ms 内 MIB 内容是一样的，但是在 MIB 之外的几个比特是变化的。这样做的目的是：
 
@@ -239,23 +257,23 @@ PDCCH-ConfigSIB1 ::=                SEQUENCE {
 
 具体使用哪个table ，与以上两个字段没有直接关系，是根据频点，子载波宽度，总带宽等信息确定。
 
-下面这个图 6 摘自 sharetechnote 网站，总结得挺好的：
+下面这个图 9 摘自 sharetechnote 网站，总结得挺好的：
 
-![图6：Common Search Space/CORSET 0](/img/5G_NR_Preliminary/SIB1/NR_CommonSearchSpace_Type0_PDCCH_05.png)
+![图9：Common Search Space/CORSET 0](/img/5G_NR_Preliminary/SIB1/NR_CommonSearchSpace_Type0_PDCCH_05.png)
 
-*图6：Common Search Space/CORSET 0*
+*图9：Common Search Space/CORSET 0*
 
 **需要注意的是** CORESET Multiplexing pattern  是用高四位即ControlResourceSetZero查表后在对应的那一行里找到的信息; 在选择 table 的时候还有一个 Min BW( 最小带宽）这个选项，这个是与 band 相关的，在协议中每个 bank 支持的带宽是有规定的，例如表格 38.101-1 v17.5 - Table 5.3.5-1 Channel Bandwidths for Each NR band : FR1.
 
 后面举例来解释如何确定 PDCCH 的搜索位置，假如 SSB SCS = 30K, MIB 中确定的后续 SCS 即 PDCCH SCS = 30KHz，加上工作频段等信息，我们确定了使用 38.213 Table 13-4。
 
-假如 pdcch-ConfigSIB1 的高 4 比特，即ControlResourceSetZero 是 0 ， 则我们需要看如图 7 所示表格的第一行，即 Index = 0.
+假如 pdcch-ConfigSIB1 的高 4 比特，即ControlResourceSetZero 是 0 ， 则我们需要看如图 10 所示表格的第一行，即 Index = 0.
 
-![图7：38.213 Table 13-4](/img/5G_NR_Preliminary/SIB1/corset0_table_38.213-table_13-4.png)
+![图10：38.213 Table 13-4](/img/5G_NR_Preliminary/SIB1/corset0_table_38.213-table_13-4.png)
 
-*图7：38.213 Table 13-4*
+*图10：38.213 Table 13-4*
 
-**确定频域开始位置和RB数量：** 到目前为止，我们只有 SSB 所在的频域位置信息，所以，后面确定的 PDCCH 搜索的频域位置，即 CORESET 0 的频域位置，是以 SSB 所在的频域位置为参考点来确定的，在 38.213 table 13-1 到  table 13-10 表格中 offset 字段规定了相对于 SSB 的频域偏移量 offset，如图 7 表格中的最右一列，单位是 RB.
+**确定频域开始位置和RB数量：** 到目前为止，我们只有 SSB 所在的频域位置信息，所以，后面确定的 PDCCH 搜索的频域位置，即 CORESET 0 的频域位置，是以 SSB 所在的频域位置为参考点来确定的，在 38.213 table 13-1 到  table 13-10 表格中 offset 字段规定了相对于 SSB 的频域偏移量 offset，如图 10 表格中的最右一列，单位是 RB.
 
 Offset 的定义在 38.213-h50 的 第13章开始处有规定：
 
@@ -263,17 +281,17 @@ the offset in Tables 13-1 through 13-10A is defined with respect to the SCS of t
 
 上面的规定表明，这个偏移量(Offset)是 SSB 中第一个与 CRB重叠的 RB 与 CORSET 最小的 RB index 之间的差值，也就是 SSB 开始位置与 CORSET 开始位置之间的差值，示意图如 <!-- TODO: 原稿此处 ref 为空，缺少图的引用 -->所示.
 
-频域的开始位置已经确定，接下来需要确定频域中的 RB 数量，这个在图 7 中的表格的 Number of RBs $$N_{\text{RB}}^{\text{CORESET}}$$ 这一列确定，例如是 24 个 RB. 这个 RB 的单位都是按照MIB 中规定的后续子载波宽度来确定的。
+频域的开始位置已经确定，接下来需要确定频域中的 RB 数量，这个在图 10 中的表格的 Number of RBs $$N_{\text{RB}}^{\text{CORESET}}$$ 这一列确定，例如是 24 个 RB. 这个 RB 的单位都是按照MIB 中规定的后续子载波宽度来确定的。
 
-**确定时域开始位置和Symbol数量：** 我们来看时域的，即 OFDM symbol 的个数和位置。个数也是在这个图 7 中的表格的 Number of Symbols $$N_{\text{symb}}^{\text{CORESET}}$$ 这一列确定. 但是，在这个表格中没有 OFDM symbol 的开始位置。 开始位置的信息在第二个表格中。在决定第二个表格用哪个具体表格时，需要用到已经决定的第一个表格中的 "SS/PBCH block and CORESET multiplexing pattern" 的这个字段，在加上工作频段，子载波宽度等就能唯一确定第二个表格使用哪个具体的表格。
+**确定时域开始位置和Symbol数量：** 我们来看时域的，即 OFDM symbol 的个数和位置。个数也是在这个图 10 中的表格的 Number of Symbols $$N_{\text{symb}}^{\text{CORESET}}$$ 这一列确定. 但是，在这个表格中没有 OFDM symbol 的开始位置。 开始位置的信息在第二个表格中。在决定第二个表格用哪个具体表格时，需要用到已经决定的第一个表格中的 "SS/PBCH block and CORESET multiplexing pattern" 的这个字段，在加上工作频段，子载波宽度等就能唯一确定第二个表格使用哪个具体的表格。
 
-继续上面的例子，因为是 FR1，且 "SS/PBCH block and CORESET multiplexing pattern" 是 1， 所以可以确定是用表格 38.213 Talbe 13-11，如图 8 所示。
+继续上面的例子，因为是 FR1，且 "SS/PBCH block and CORESET multiplexing pattern" 是 1， 所以可以确定是用表格 38.213 Talbe 13-11，如图 11 所示。
 
 根据 MIB 中的 searchSpaceZero 这 4 个比特的具体值，在这个表格中找到对应的行，就可以确定 symbol 开始的位置（当然，也用来确定在哪些 slot 上搜）。
 
-![图8：38.213 table 13-11](/img/5G_NR_Preliminary/SIB1/searchSpace_table_38.213-table_13-11.png)
+![图11：38.213 table 13-11](/img/5G_NR_Preliminary/SIB1/searchSpace_table_38.213-table_13-11.png)
 
-*图8：38.213 table 13-11*
+*图11：38.213 table 13-11*
 
 **确定 slot:** 根据 38.213 的第 13 章描述， 搜索 Type0-PDCCH 的时间位置，是 根据这个 slot 值来进一步确定的：$$O \cdot 2^\mu + \lfloor i\cdot M \rfloor$$， 其中：
 
@@ -379,11 +397,11 @@ UE 选择哪个位置（即哪个 RO)来发 PRACH 与 SSB 有关系，找到的�
 **确定 PRACH 单个 RO 的频域带宽：**
 确定了频域开始的位置，那么接下来要问的就是，频域占多大的带宽？这个需要确定 PRACH 的格式，有长格式，短格式，以及其它不同的 format。SIB1 中有一个字段 ServingCellConfigCommon→UplinkConfigCommon→initialUplinkBWP→ rach-ConfigCommon→RACH-ConfigGeneric→prach-ConfigurationIndex， 用这个字段，根据频段是FR1, 是TDD or 还是FDD ，选择一个表格： 38.211(h40) Table 6.3.3.2-2 或者 Table 6.3.3.2-3。表格选定后，用前面的字段prach-ConfigurationIndex作为 index，在表格中找到对应的一行。当然，这里的 TDD or FDD 的确定，是用 SIB1 中的 downlinkConfigCommon → frequencyInfoDL → frequencyBandList[] →freqBandIndicatorNR 这个字段告知的当前的频段，根据频段，到38.101-1(fm0) 的 5.2 节，表格 table 5.2-1 中根据 band 号来确定是 FDD 还是 TDD.
 
-接下来我们看看表格 38.211(h40) Table 6.3.3.2-2 中的具体内容，截取了这个表格的一部分，如图 9  所示。现在我们的目标是要去寻找 PRACH 在频域占的带宽。这个表格能告知我们 PRACH 使用的 Preamble format，不同 format 的 带宽是不一样的，这个在 38.211(fa0) Table 6.3.3.1-1 和 Table 6.3.3.1-2 中规定的，如图 10 所示。
+接下来我们看看表格 38.211(h40) Table 6.3.3.2-2 中的具体内容，截取了这个表格的一部分，如图 12  所示。现在我们的目标是要去寻找 PRACH 在频域占的带宽。这个表格能告知我们 PRACH 使用的 Preamble format，不同 format 的 带宽是不一样的，这个在 38.211(fa0) Table 6.3.3.1-1 和 Table 6.3.3.1-2 中规定的，如图 13 所示。
 
-![图9：PRACH:Random access configurations](/img/5G_NR_Preliminary/PRACH/38.211_Table_6.3.3.2-2.png)
+![图12：PRACH:Random access configurations](/img/5G_NR_Preliminary/PRACH/38.211_Table_6.3.3.2-2.png)
 
-*图9：PRACH:Random access configurations*
+*图12：PRACH:Random access configurations*
 
 根据 Format 的不同，计算 PRACH 频域的带宽稍微有点区别：
 
@@ -407,7 +425,7 @@ SIB1 → ServingCellConfigCommon → uplinkConfigCommon → initialUplinkBWP →
 
 ### 确定 PRACH 在时域上的长度和位置
 
-**单个PRACH 的时长:** 根据 format 来确定，不同的 format 有不同的时长，这个时长的定义，是根据 38.211(fa0) Table 6.3.3.1-1 和  Table 6.3.3.1-2 确定的，如图 10 所示。
+**单个PRACH 的时长:** 根据 format 来确定，不同的 format 有不同的时长，这个时长的定义，是根据 38.211(fa0) Table 6.3.3.1-1 和  Table 6.3.3.1-2 确定的，如图 13 所示。
 
 首先是定义一个基本的 PRACH 序列(Sequence)，这个时长记为 $$T_{\text{SEQ}}$$，根据信号处理的基本原理，这个时长对应的就是 PRACH 的子载波宽度的倒数，即 PRACH 子载波宽度，例如 15KHz， 对应的一个周期的长度：
 
@@ -415,11 +433,11 @@ $$
 T_{\text{SEQ}} = \frac{1}{\Delta f^{\text{RA}}}
 $$
 
-![图10：PRACH preamble formats](/img/5G_NR_Preliminary/PRACH/38.211-Table-6.3.3.1-1_and_-2.png)
+![图13：PRACH preamble formats](/img/5G_NR_Preliminary/PRACH/38.211-Table-6.3.3.1-1_and_-2.png)
 
-*图10：PRACH preamble formats*
+*图13：PRACH preamble formats*
 
-一次 PRACH 是由一个或多个 $$T_{\text{SEQ}}$$ 长的序列组成的，如图 11 所示(此图来自www.sharetechnote.com网站)。图中的每个蓝色矩形框是一个 $$T_{\text{SEQ}}$$ 长的序列。至于由多少个这样的长序列构成一个完成 PRACH，则由$$N_u$$ 这个信息告知，$$N_u$$在如图 10 的表格中给出。 例如 Format 2这个格式, $$N_u = 4\cdot 24576 \kappa$$， 则表示由4个序列构成，后面的 $$24576\kappa$$ 刚好是一个基本的 PRACH 序列(Sequence):
+一次 PRACH 是由一个或多个 $$T_{\text{SEQ}}$$ 长的序列组成的，如图 14 所示(此图来自www.sharetechnote.com网站)。图中的每个蓝色矩形框是一个 $$T_{\text{SEQ}}$$ 长的序列。至于由多少个这样的长序列构成一个完成 PRACH，则由$$N_u$$ 这个信息告知，$$N_u$$在如图 13 的表格中给出。 例如 Format 2这个格式, $$N_u = 4\cdot 24576 \kappa$$， 则表示由4个序列构成，后面的 $$24576\kappa$$ 刚好是一个基本的 PRACH 序列(Sequence):
 
 $$
 24576\kappa = \frac{1}{1.25\text{kHz}} \times 15\text{kHz}\times 2048 \kappa
@@ -433,9 +451,9 @@ $$
 
 图中绿色的矩形框，是保护间隔(GP)，这个保护间隔的时长，不是在协议中直接规定的，而是根据别的参数推导计算出来的。
 
-![图11：Preamble 格式，摘自www.sharetechnote.com](/img/5G_NR_Preliminary/PRACH/NR_RACH_PreambleFormat_All_01.png)
+![图14：Preamble 格式，摘自www.sharetechnote.com](/img/5G_NR_Preliminary/PRACH/NR_RACH_PreambleFormat_All_01.png)
 
-*图11：Preamble 格式，摘自www.sharetechnote.com*
+*图14：Preamble 格式，摘自www.sharetechnote.com*
 
 **确定时域中的开始位置：**
 
