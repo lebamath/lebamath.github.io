@@ -308,6 +308,16 @@ body {
   margin: 1em auto;
 }
 
+/* 按 0.7 倍宽度显示的图（在 md 里图片后面写 {: .fig-70}）；窄屏仍用整宽，保证图里的字看得清 */
+.content-col img.fig-70 {
+  width: 70%;
+}
+@media (max-width: 900px) {
+  .content-col img.fig-70 {
+    width: 100%;
+  }
+}
+
 /* 图片标题（斜体那一行） */
 .content-col em {
   color: var(--color-muted);

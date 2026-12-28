@@ -96,7 +96,7 @@ Matlab 的参考代码  [NR Cell Search and MIB and SIB1 Recovery](https://www.m
 
 9) 在纠正了频偏的没有降采样的数据上，再滑动窗口计算 PSS 的相关系数，找到最大值的点。这时，只需要用已经确定的 $$N_{\text{ID}}^{(2)}$$ 对应的 PSS 做相关计算。
 
-![图5：PSS 搜索与频偏估计、纠正流程](/img/5G_NR_Preliminary/SSB/pss_cfo_sync_flowchart_zh.png)
+![图5：PSS 搜索与频偏估计、纠正流程](/img/5G_NR_Preliminary/SSB/pss_cfo_sync_flowchart_zh.png){: .fig-70}
 
 *图5：PSS 搜索与频偏估计、纠正流程*
 
@@ -112,11 +112,11 @@ Matlab 的参考代码  [NR Cell Search and MIB and SIB1 Recovery](https://www.m
 
 假如 SSB 的中心频点在 0Hz，但是频偏了 30kHz，那么 PSS 信号就向上挪了 30kHz，而滤波器还是以 0 Hz 为中心来设计的，那么如果没有保护带，则会把 PSS 信号的高频段的一部分过滤掉，那么就损失了有用信号。
 
-![图6：无频偏时，PSS 与滤波器的关系](/img/5G_NR_Preliminary/SSB/pss_filter_no_cfo_zh.png)
+![图6：无频偏时，PSS 与滤波器的关系](/img/5G_NR_Preliminary/SSB/pss_filter_no_cfo_zh.png){: .fig-70}
 
 *图6：无频偏时，PSS 与滤波器的关系*
 
-![图7：频偏 +30kHz 时，PSS 与滤波器的关系](/img/5G_NR_Preliminary/SSB/pss_filter_cfo_30khz_zh.png)
+![图7：频偏 +30kHz 时，PSS 与滤波器的关系](/img/5G_NR_Preliminary/SSB/pss_filter_cfo_30khz_zh.png){: .fig-70}
 
 *图7：频偏 +30kHz 时，PSS 与滤波器的关系*
 

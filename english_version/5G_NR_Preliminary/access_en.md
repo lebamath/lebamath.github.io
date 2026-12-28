@@ -97,7 +97,7 @@ The Matlab reference code [NR Cell Search and MIB and SIB1 Recovery](https://www
 
 9) On the frequency-offset-corrected data that has not been downsampled, slide a window again to compute the PSS correlation coefficients and find the point with the maximum value. At this stage, only the PSS corresponding to the already determined $$N_{\text{ID}}^{(2)}$$ is needed for the correlation.
 
-![Figure 5: PSS search and frequency offset estimation and correction procedure](/img/5G_NR_Preliminary/SSB/pss_cfo_sync_flowchart_en.png)
+![Figure 5: PSS search and frequency offset estimation and correction procedure](/img/5G_NR_Preliminary/SSB/pss_cfo_sync_flowchart_en.png){: .fig-70}
 
 *Figure 5: PSS search and frequency offset estimation and correction procedure*
 
@@ -113,11 +113,11 @@ Note: in the frequency domain, 57 and 56 REs are left as guard bands above and b
 
 Suppose the center frequency of the SSB is at 0Hz, but there is a frequency offset of 30kHz. The PSS signal is then moved up by 30kHz, while the filter is still designed to be centered at 0 Hz. Without a guard band, part of the high-frequency end of the PSS signal would be filtered out, and useful signal would be lost.
 
-![Figure 6: PSS and filter without frequency offset](/img/5G_NR_Preliminary/SSB/pss_filter_no_cfo_en.png)
+![Figure 6: PSS and filter without frequency offset](/img/5G_NR_Preliminary/SSB/pss_filter_no_cfo_en.png){: .fig-70}
 
 *Figure 6: PSS and filter without frequency offset*
 
-![Figure 7: PSS and filter with a +30kHz frequency offset](/img/5G_NR_Preliminary/SSB/pss_filter_cfo_30khz_en.png)
+![Figure 7: PSS and filter with a +30kHz frequency offset](/img/5G_NR_Preliminary/SSB/pss_filter_cfo_30khz_en.png){: .fig-70}
 
 *Figure 7: PSS and filter with a +30kHz frequency offset*
 
