@@ -89,6 +89,8 @@ title: 首页
 
 [PSS 检测的数学推导](/chinese_version/5G_NR_Preliminary/pss_detection)
 
+[与 PSS 检测相关的几个数字信号处理的知识](/chinese_version/5G_NR_Preliminary/dsp_basics_for_pss_detection)
+
 # 5G NR 入门介绍
 
 [DMRS 时频域资源分配](/chinese_version/Introduction_5G_NR/dmrs_resouce_allocation.md)
