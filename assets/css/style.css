@@ -318,6 +318,14 @@ body {
   }
 }
 
+/* 窄屏上放不下的长公式：在公式自己的区域里左右滑动，不把整个页面撑宽 */
+@media (max-width: 900px) {
+  .content-col .MJXc-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
+
 /* 图片标题（斜体那一行） */
 .content-col em {
   color: var(--color-muted);

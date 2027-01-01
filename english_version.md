@@ -93,9 +93,7 @@ lang: en
 
 [Access](/english_version/5G_NR_Preliminary/access_en)
 
-[Mathematical Derivation of PSS Detection](/english_version/5G_NR_Preliminary/pss_detection_en)
-
-[Some Digital Signal Processing Basics Related to PSS Detection](/english_version/5G_NR_Preliminary/dsp_basics_for_pss_detection_en)
+[PSS Search and Detection](/english_version/5G_NR_Preliminary/pss_detection_en)
 
 # 5G NR UE Access-Flow Introduction
 

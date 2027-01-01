@@ -123,7 +123,7 @@ Suppose the center frequency of the SSB is at 0Hz, but there is a frequency offs
 
 (Demo code ：[python: pss dection](https://github.com/taichiorange/leba_math/blob/main/5G_NR_Preliminary/pss_detection/pss_search.py)))
 
-The algorithm about PSS searching and possible false detection, please refer to [Mathematical Derivation of PSS Detection](https://www.wirelesssharenotes.com/english_version/5G_NR_Preliminary/pss_detection_en) 
+The algorithm about PSS searching and possible false detection, please refer to [PSS Search and Detection](https://www.wirelesssharenotes.com/english_version/5G_NR_Preliminary/pss_detection_en) 
 
 ### Searching for the SSS
 
